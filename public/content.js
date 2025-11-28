@@ -611,6 +611,95 @@ function ccProcessTextNode(node, settings) {
   }
 }
 
+// Handle nested currency codes where number and currency are in separate elements
+// Example: <span>161.999 <span>RSD</span></span>
+function ccProcessNestedCurrencyCodes(settings) {
+  // Find all span/div elements that have direct child spans
+  const candidates = document.querySelectorAll('span, div');
+  
+  candidates.forEach((parentEl) => {
+    // Skip if already processed
+    if (parentEl.getAttribute('data-cc-structured') === '1') return;
+    if (parentEl.querySelector('[data-cc-price="1"]')) return;
+    
+    // Skip if parent is inside our own converted price
+    let ancestor = parentEl.parentNode;
+    while (ancestor) {
+      if (ancestor.nodeType === 1 && ancestor.getAttribute('data-cc-price') === '1') {
+        return;
+      }
+      ancestor = ancestor.parentNode;
+    }
+    
+    // Get all direct child elements (spans, divs, etc.)
+    const children = Array.from(parentEl.children);
+    if (children.length === 0) return;
+    
+    // Limit to reasonable number of children (avoid processing complex structures)
+    if (children.length > 5) return;
+    
+    // Check if any child contains a currency code
+    let currencyCode = null;
+    let currencyChild = null;
+    const supportedCurrencies = ['USD', 'EUR', 'RSD', 'GBP', 'JPY', 'CAD', 'AUD'];
+    
+    for (const child of children) {
+      const childText = (child.textContent || '').trim().toUpperCase();
+      // Check if child text is exactly a currency code (no extra text)
+      if (supportedCurrencies.includes(childText)) {
+        currencyCode = childText;
+        currencyChild = child;
+        break;
+      }
+    }
+    
+    if (!currencyCode || !currencyChild) return;
+    
+    // Get the parent's text content, but exclude the currency child
+    // Build number text from direct child nodes, excluding the currency child
+    let numberText = '';
+    for (const node of parentEl.childNodes) {
+      if (node === currencyChild) continue;
+      
+      if (node.nodeType === Node.TEXT_NODE) {
+        // Direct text node - use it as-is
+        numberText += node.textContent;
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        // Element node - get its text content (including nested text)
+        // This handles cases where the number might be in a nested structure
+        numberText += node.textContent;
+      }
+    }
+    numberText = numberText.trim();
+    
+    // Check if numberText contains a number pattern
+    const numberMatch = numberText.match(/[\d.,]+/);
+    if (!numberMatch) return;
+    
+    // Combine number and currency: "161.999 RSD"
+    const combinedPrice = numberMatch[0] + ' ' + currencyCode;
+    
+    // Verify this matches our price regex
+    if (!CC_PRICE_REGEX.test(combinedPrice)) {
+      CC_PRICE_REGEX.lastIndex = 0;
+      return;
+    }
+    CC_PRICE_REGEX.lastIndex = 0;
+    
+    const parsed = ccParsePrice(combinedPrice);
+    if (!parsed) return;
+    
+    // Check if the element itself or its ancestors have strikethrough
+    const hasStrikethrough = ccHasStrikethrough(parentEl);
+    const span = ccCreatePriceSpan(parsed, combinedPrice, settings, hasStrikethrough);
+    
+    // Replace the entire content with our converted price
+    parentEl.innerHTML = '';
+    parentEl.appendChild(span);
+    parentEl.setAttribute('data-cc-structured', '1');
+  });
+}
+
 function ccProcessStructuredContainers(settings) {
   // Look for div/span elements whose class or id contains "price" in any casing,
   // e.g. "price", "Price", "AdViewInfo_price__pCxrT", etc.
@@ -663,7 +752,10 @@ function ccApplySettings(settings) {
 function ccCrawlDocument(settings) {
   if (!document.body) return;
 
-  // First handle structured price containers with obvious price/currency classes/ids
+  // First handle nested currency codes (number and currency in separate elements)
+  ccProcessNestedCurrencyCodes(settings);
+  
+  // Then handle structured price containers with obvious price/currency classes/ids
   ccProcessStructuredContainers(settings);
 
   const walker = document.createTreeWalker(
