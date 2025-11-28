@@ -1,0 +1,31 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Аутоматски препознаје цене на веб страницама и конвертује валуте."
+  },
+  "app_title": { "message": "Currency Crawler" },
+  "label_global_currency": { "message": "Глобална циљна валута" },
+  "option_original_currency": { "message": "Изворна валута" },
+  "label_display_format": { "message": "Формат приказа" },
+  "btn_symbol": { "message": "Симбол" },
+  "btn_code": { "message": "Код (ISO)" },
+  "hint_popup_mode": {
+    "message": "Подешавања су примењена. Отворите било коју страницу са ценама да видите промене."
+  },
+  "hint_demo_mode": {
+    "message": "Кликните на било коју цену или користите падајући мени за конверзију. Задржите курсор изнад цене да је копирате."
+  },
+  "btn_updating_rates": { "message": "Ажурирање курсева..." },
+  "btn_refresh_rates": { "message": "Освежи курсеве" },
+  "msg_rates_updated": { "message": "Курсови су ажурирани" },
+  "tooltip_disable_extension": { "message": "Искључи екстензију" },
+  "tooltip_enable_extension": { "message": "Укључи екстензију" },
+  "validation_invalid_currency": { "message": "Одабрана је неважећа валута." },
+  "tooltip_unable_to_convert": { "message": "Није могуће конвертовати ову цену" },
+  "label_conversion_failed": { "message": "Конверзија није успела" },
+  "tooltip_copy_price": { "message": "Копирај цену" },
+  "panel_convert_to": { "message": "Конвертуј у" },
+  "panel_realtime_rates": { "message": "Курсови у реалном времену" }
+}
+
+

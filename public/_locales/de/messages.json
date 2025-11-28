@@ -1,0 +1,31 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Erkennt automatisch Preise auf Webseiten und wandelt Währungen um."
+  },
+  "app_title": { "message": "Currency Crawler" },
+  "label_global_currency": { "message": "Globale Zielwährung" },
+  "option_original_currency": { "message": "Ursprüngliche Währung" },
+  "label_display_format": { "message": "Anzeigeformat" },
+  "btn_symbol": { "message": "Symbol" },
+  "btn_code": { "message": "Code (ISO)" },
+  "hint_popup_mode": {
+    "message": "Einstellungen übernommen. Öffnen Sie eine Seite mit Preisen, um Änderungen zu sehen."
+  },
+  "hint_demo_mode": {
+    "message": "Klicken Sie auf einen Preis oder verwenden Sie das Dropdown zur Umrechnung. Bewegen Sie den Mauszeiger über einen Preis, um ihn zu kopieren."
+  },
+  "btn_updating_rates": { "message": "Wechselkurse werden aktualisiert..." },
+  "btn_refresh_rates": { "message": "Wechselkurse aktualisieren" },
+  "msg_rates_updated": { "message": "Kurse aktualisiert" },
+  "tooltip_disable_extension": { "message": "Erweiterung deaktivieren" },
+  "tooltip_enable_extension": { "message": "Erweiterung aktivieren" },
+  "validation_invalid_currency": { "message": "Ungültige Währung ausgewählt." },
+  "tooltip_unable_to_convert": { "message": "Preis konnte nicht umgerechnet werden" },
+  "label_conversion_failed": { "message": "Umrechnung fehlgeschlagen" },
+  "tooltip_copy_price": { "message": "Preis kopieren" },
+  "panel_convert_to": { "message": "Umrechnen in" },
+  "panel_realtime_rates": { "message": "Echtzeit-Wechselkurse" }
+}
+
+

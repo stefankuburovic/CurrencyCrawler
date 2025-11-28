@@ -1,0 +1,5 @@
+{
+  "name": "Currency Crawler",
+  "description": "A simulation of a Chrome Extension that crawls page content, identifies currency tags (USD, EUR, RSD, etc.), and converts them into interactive dropdowns for real-time price conversion.",
+  "requestFramePermissions": []
+}

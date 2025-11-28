@@ -1,0 +1,8 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Automātiski atpazīst cenas tīmekļa lapās un konvertē valūtas."
+  }
+}
+
+

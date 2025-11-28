@@ -1,0 +1,31 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Detecta automáticamente precios en las páginas web y convierte las monedas."
+  },
+  "app_title": { "message": "Currency Crawler" },
+  "label_global_currency": { "message": "Moneda objetivo global" },
+  "option_original_currency": { "message": "Moneda original" },
+  "label_display_format": { "message": "Formato de visualización" },
+  "btn_symbol": { "message": "Símbolo" },
+  "btn_code": { "message": "Código (ISO)" },
+  "hint_popup_mode": {
+    "message": "Ajustes aplicados. Visita cualquier página con precios para ver los cambios."
+  },
+  "hint_demo_mode": {
+    "message": "Haz clic en cualquier precio o usa el menú desplegable para convertir. Pasa el cursor sobre un precio para copiarlo."
+  },
+  "btn_updating_rates": { "message": "Actualizando tipos..." },
+  "btn_refresh_rates": { "message": "Actualizar tipos de cambio" },
+  "msg_rates_updated": { "message": "Tipos actualizados" },
+  "tooltip_disable_extension": { "message": "Desactivar extensión" },
+  "tooltip_enable_extension": { "message": "Activar extensión" },
+  "validation_invalid_currency": { "message": "Moneda seleccionada no válida." },
+  "tooltip_unable_to_convert": { "message": "No se puede convertir este precio" },
+  "label_conversion_failed": { "message": "Error en la conversión" },
+  "tooltip_copy_price": { "message": "Copiar precio" },
+  "panel_convert_to": { "message": "Convertir a" },
+  "panel_realtime_rates": { "message": "Tipos en tiempo real" }
+}
+
+

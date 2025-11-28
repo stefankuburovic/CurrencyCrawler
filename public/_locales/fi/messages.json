@@ -1,0 +1,8 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Tunnistaa automaattisesti hinnat verkkosivuilla ja muuntaa valuutat."
+  }
+}
+
+

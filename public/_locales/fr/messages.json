@@ -1,0 +1,8 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Détecte automatiquement les prix sur les pages web et convertit les devises."
+  }
+}
+
+

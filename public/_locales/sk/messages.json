@@ -1,0 +1,8 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Automaticky rozpozná ceny na webových stránkach a prevádza meny."
+  }
+}
+
+

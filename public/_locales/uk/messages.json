@@ -1,0 +1,8 @@
+{
+  "ext_name": { "message": "Currency Crawler" },
+  "ext_description": {
+    "message": "Автоматично виявляє ціни на вебсторінках та конвертує валюти."
+  }
+}
+
+

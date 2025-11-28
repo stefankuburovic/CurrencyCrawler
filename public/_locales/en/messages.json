@@ -1,0 +1,34 @@
+{
+  "ext_name": {
+    "message": "Currency Crawler"
+  },
+  "ext_description": {
+    "message": "Automatically detect and convert currencies on any webpage."
+  },
+  "app_title": { "message": "Currency Crawler" },
+  "label_global_currency": { "message": "Global Target Currency" },
+  "option_original_currency": { "message": "Original Currency" },
+  "label_display_format": { "message": "Display Format" },
+  "btn_symbol": { "message": "Symbol" },
+  "btn_code": { "message": "Code (ISO)" },
+  "hint_popup_mode": {
+    "message": "Settings applied. Visit any page with prices to see changes."
+  },
+  "hint_demo_mode": {
+    "message": "Click any price or use the dropdown to convert. Hover over a price to copy it."
+  },
+  "btn_updating_rates": { "message": "Updating Rates..." },
+  "btn_refresh_rates": { "message": "Refresh Exchange Rates" },
+  "msg_rates_updated": { "message": "Rates Updated" },
+  "tooltip_disable_extension": { "message": "Disable Extension" },
+  "tooltip_enable_extension": { "message": "Enable Extension" },
+   "tooltip_report_bug": { "message": "Report a bug" },
+  "validation_invalid_currency": { "message": "Invalid currency selected." },
+  "tooltip_unable_to_convert": { "message": "Unable to convert this price" },
+  "label_conversion_failed": { "message": "Conversion Failed" },
+  "tooltip_copy_price": { "message": "Copy price" },
+  "panel_convert_to": { "message": "Convert to" },
+  "panel_realtime_rates": { "message": "Real-time rates" }
+}
+
+
