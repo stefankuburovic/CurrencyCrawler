@@ -213,7 +213,11 @@ async function ccUpdateRates() {
   }
 }
 
-const CC_PRICE_REGEX = /([$€£¥])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(USD|EUR|RSD|GBP|JPY|CAD|AUD)/gi;
+// Match prices in multiple formats:
+// 1. Symbol before: $100, €50, £75
+// 2. Code after: 100 USD, 50 EUR
+// 3. Code before: RSD 175,839, USD 100 (common on booking.com, etc.)
+const CC_PRICE_REGEX = /([$€£¥])\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(USD|EUR|RSD|GBP|JPY|CAD|AUD)|(USD|EUR|RSD|GBP|JPY|CAD|AUD)\s+(\d[\d.,]*)/gi;
 
 // Last settings used, so we can re-apply them when only rates or overrides change
 let ccLastSettings = {
@@ -386,7 +390,37 @@ function ccUpdateAllSpans(settings) {
   });
 }
 
-function ccCreatePriceSpan(parsed, originalText, settings) {
+// Helper function to check if an element or its ancestors have strikethrough
+function ccHasStrikethrough(element) {
+  if (!element) return false;
+  
+  let current = element;
+  while (current && current !== document.body) {
+    // Check for strikethrough HTML tags
+    const tagName = current.tagName?.toLowerCase();
+    if (tagName === 's' || tagName === 'del' || tagName === 'strike') {
+      return true;
+    }
+    
+    // Check computed style for text-decoration
+    if (current.nodeType === 1) { // Element node
+      const style = window.getComputedStyle(current);
+      const textDecoration = style.textDecoration || style.textDecorationLine;
+      if (textDecoration && (
+        textDecoration.includes('line-through') || 
+        textDecoration.includes('line through')
+      )) {
+        return true;
+      }
+    }
+    
+    current = current.parentNode;
+  }
+  
+  return false;
+}
+
+function ccCreatePriceSpan(parsed, originalText, settings, hasStrikethrough = false) {
   const span = document.createElement('span');
   span.title = `Original: ${originalText}`;
   span.setAttribute('data-cc-price', '1');
@@ -405,6 +439,10 @@ function ccCreatePriceSpan(parsed, originalText, settings) {
   // Label node for the price text
   const labelSpan = document.createElement('span');
   labelSpan.setAttribute('data-cc-label', '1');
+  // Apply strikethrough if the original had it
+  if (hasStrikethrough) {
+    labelSpan.style.textDecoration = 'line-through';
+  }
   span.appendChild(labelSpan);
 
   // Copy button on the right
@@ -523,8 +561,14 @@ function ccCreatePriceSpan(parsed, originalText, settings) {
 }
 
 function ccProcessTextNode(node, settings) {
-  const text = node.nodeValue;
-  if (!text || !CC_PRICE_REGEX.test(text)) {
+  let text = node.nodeValue;
+  if (!text) return;
+  
+  // Normalize non-breaking spaces and other whitespace variations to regular spaces
+  // This handles cases like "RSD&nbsp;175,839" which becomes "RSD\u00A0175,839" in text nodes
+  text = text.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ');
+  
+  if (!CC_PRICE_REGEX.test(text)) {
     CC_PRICE_REGEX.lastIndex = 0;
     return;
   }
@@ -542,12 +586,16 @@ function ccProcessTextNode(node, settings) {
       frag.appendChild(document.createTextNode(text.slice(lastIndex, index)));
     }
 
-    const parsed = ccParsePrice(full);
+    // Normalize the matched text for parsing
+    const normalizedMatch = full.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ');
+    const parsed = ccParsePrice(normalizedMatch);
 
     if (!parsed) {
       frag.appendChild(document.createTextNode(full));
     } else {
-      const span = ccCreatePriceSpan(parsed, full, settings);
+      // Check if the original text node's parent has strikethrough
+      const hasStrikethrough = ccHasStrikethrough(node.parentNode);
+      const span = ccCreatePriceSpan(parsed, full, settings, hasStrikethrough);
       frag.appendChild(span);
     }
 
@@ -576,8 +624,11 @@ function ccProcessStructuredContainers(settings) {
     if (el.getAttribute('data-cc-structured') === '1') return;
     if (el.querySelector('[data-cc-price="1"]')) return;
 
-    const text = el.textContent;
+    let text = el.textContent;
     if (!text) return;
+    
+    // Normalize non-breaking spaces and other whitespace variations
+    text = text.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
 
     // If this container appears to hold multiple prices (e.g. old + new),
     // let the generic text-node crawler handle it so each price is converted separately.
@@ -593,7 +644,9 @@ function ccProcessStructuredContainers(settings) {
     const parsed = ccParsePrice(text);
     if (!parsed) return;
 
-    const span = ccCreatePriceSpan(parsed, text.trim(), settings);
+    // Check if the element itself or its ancestors have strikethrough
+    const hasStrikethrough = ccHasStrikethrough(el);
+    const span = ccCreatePriceSpan(parsed, text.trim(), settings, hasStrikethrough);
     el.innerHTML = '';
     el.appendChild(span);
     el.setAttribute('data-cc-structured', '1');
